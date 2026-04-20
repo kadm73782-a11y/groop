@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المخازن</title>
+    <link rel="stylesheet" href="style.css"
+  
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="header">
+        <h1>نظام إدارة المخازن</h1>
+        <p style="color: #475569; margin-top: 0.25rem;">تتبع المنتجات، الكميات، وحالة المخزون</p>
+    </div>
+
+    <!-- بطاقات الإحصائيات -->
+    <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+            <div class="stat-title">📦 إجمالي المنتجات</div>
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-trend">الكل</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">⚠️ منخفض المخزون</div>
+            <div class="stat-number" id="lowStockCount">0</div>
+            <div class="stat-trend">أقل من 10 وحدات</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">📥 إجمالي الكميات</div>
+            <div class="stat-number" id="totalQuantity">0</div>
+            <div class="stat-trend">وحدة مخزنة</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">💰 القيمة التقديرية</div>
+            <div class="stat-number" id="totalValue">0</div>
+            <div class="stat-trend">ريال / دولار</div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة منتج -->
+    <div class="add-product-section">
+        <div class="form-title">➕ إضافة منتج جديد</div>
+        <div class="form-grid">
+            <div class="input-group">
+                <label>اسم المنتج</label>
+                <input type="text" id="productName" placeholder="مثل: لاب توب, كرسي مكتبي">
+            </div>
+            <div class="input-group">
+                <label>الكمية</label>
+                <input type="number" id="productQuantity" value="1" min="0">
+            </div>
+            <div class="input-group">
+                <label>السعر (للقطعة)</label>
+                <input type="number" id="productPrice" value="100" min="0" step="any">
+            </div>
+            <div class="input-group">
+                <button class="btn btn-primary" id="addBtn">➕ إضافة للمخزن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- جدول المنتجات -->
+    <div class="products-table-wrapper">
+        <table class="products-table">
+            <thead>
+                <tr>
+                    <th>المنتج</th>
+                    <th>الكمية</th>
+                    <th>السعر (للقطعة)</th>
+                    <th>القيمة الإجمالية</th>
+                    <th>الحالة</th>
+                    <th>آخر تحديث</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody id="productsTableBody">
+                <tr class="empty-row">
+                    <td colspan="7">لا توجد منتجات، أضف منتجاً الآن ➕</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</head>
+<script src="screipt.js"></script>
+</body>
+</html>
